@@ -36,6 +36,12 @@ nav ul a:hover{color:var(--text)}
 .hero{position:relative;overflow:hidden;padding:96px 0 80px}
 .hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,rgba(255,200,87,.18),transparent 62%);pointer-events:none}
 .hero::after{content:"";position:absolute;left:-200px;bottom:-320px;width:640px;height:640px;background:radial-gradient(circle,rgba(255,143,184,.14),transparent 62%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center}
+.hero-grid .stats{grid-column:1/-1}
+.portrait{position:relative;margin:0;justify-self:end;width:300px}
+.portrait img{width:300px;height:360px;object-fit:cover;object-position:62% 30%;border-radius:28px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 8px rgba(255,200,87,.08)}
+.portrait::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border-radius:30px;background:linear-gradient(135deg,var(--gold),var(--pink));opacity:.35;z-index:-1}
+.portrait figcaption{position:absolute;left:-18px;bottom:22px;background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:12px;font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mint);background:rgba(126,224,195,.1);border:1px solid rgba(126,224,195,.25);padding:6px 12px;border-radius:99px}
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint)}
 .hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;margin:22px 0 10px;letter-spacing:-1px}
@@ -154,6 +160,10 @@ footer{padding:28px 0;text-align:center;font-size:13px;color:var(--dim)}
   .p-body,.two{grid-template-columns:1fr}
   .mini-grid{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr}
+  .portrait{justify-self:start;order:-1;width:180px}
+  .portrait img{width:180px;height:200px;border-radius:22px}
+  .portrait figcaption{left:auto;right:-80px;bottom:16px}
   nav ul{gap:16px}
   .p-media{aspect-ratio:16/9}
 }
@@ -182,7 +192,8 @@ footer{padding:28px 0;text-align:center;font-size:13px;color:var(--dim)}
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+   <div>
     <span class="eyebrow"><i></i>Boba Escape is out now on Steam</span>
     <h1>Rungtawan Kaewinta <span class="nick">(Sun)</span></h1>
     <div class="role">Game Developer &amp; Game Designer · Unity / C# · Bangkok, Thailand</div>
@@ -192,6 +203,8 @@ footer{padding:28px 0;text-align:center;font-size:13px;color:var(--dim)}
       <a class="btn ghost" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/rkaewinta/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
+   </div>
+   <figure class="portrait"><img src="https://static.wixstatic.com/media/3b80df_19955e292ea84b2d893ee2e8b7a4e71d~mv2.jpg" alt="Rungtawan (Sun) Kaewinta"><figcaption>Hi, I'm Sun 👋</figcaption></figure>
     <div class="stats">
       <div class="stat"><b>5+ yrs</b><span>in game studios since 2021</span></div>
       <div class="stat"><b>2</b><span>games on Steam (1 released, 1 coming 2027)</span></div>
@@ -295,12 +308,17 @@ footer{padding:28px 0;text-align:center;font-size:13px;color:var(--dim)}
 
     <!-- ROBA -->
     <article class="project roba reveal">
-      <div class="p-body" style="padding-top:32px">
-        <div>
+      <div class="p-media">
+        <img src="https://static.wixstatic.com/media/3b80df_2cee1faef72d449085ab15eb6f1efcfd~mv2.jpg" alt="Ragnarök: Battle Academy key art">
+        <div class="p-title">
           <div class="badges"><span class="badge" style="background:var(--blue);color:#0a1640;border-color:var(--blue)">2021</span><span class="badge">Mobile · iOS / Android</span><span class="badge">Electronics Extreme</span></div>
-          <h3 style="font-size:clamp(26px,3.4vw,36px);margin:6px 0 12px">Ragnarök: Battle Academy</h3>
+          <h3>Ragnarök: Battle Academy</h3>
+        </div>
+      </div>
+      <div class="p-body">
+        <div>
           <p class="summary">A team-based mobile battle royale that blends the Ragnarok Online MMORPG with fast survival matches.</p>
-          <div class="p-role">Unity Developer</div>
+          <div class="p-role">Unity Developer<small>Jul – Dec 2021</small></div>
           <ul class="did">
             <li><b>Custom Room mode:</b> owned the feature end to end, including UI, animation and in-game sound.</li>
             <li><b>Gacha:</b> worked on gachapon mechanics and the character preview after a roll.</li>
@@ -308,6 +326,16 @@ footer{padding:28px 0;text-align:center;font-size:13px;color:var(--dim)}
           </ul>
         </div>
         <div class="side">
+          <button class="video" data-yt="ZOKyxK6AAjU" aria-label="Play the Ragnarök: Battle Academy teaser trailer">
+            <img src="https://i.ytimg.com/vi/ZOKyxK6AAjU/hqdefault.jpg" alt="Ragnarök: Battle Academy teaser trailer">
+            <span class="play"><span>▶</span></span>
+          </button>
+          <h4>Screenshots</h4>
+          <div class="gallery">
+            <button><img loading="lazy" src="https://static.wixstatic.com/media/3b80df_3c68ce5a8ceb4c01b50fb770d6643071~mv2.png" alt="Ragnarök: Battle Academy screenshot"></button>
+            <button><img loading="lazy" src="https://static.wixstatic.com/media/3b80df_f037e6ab895e4468a32eeef3112cf3bf~mv2.png" alt="Ragnarök: Battle Academy screenshot"></button>
+            <button><img loading="lazy" src="https://static.wixstatic.com/media/3b80df_2cee1faef72d449085ab15eb6f1efcfd~mv2.jpg" alt="Ragnarök: Battle Academy key art"></button>
+          </div>
           <h4>Tech</h4>
           <div class="tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Mobile UI</span><span class="tag">Online multiplayer</span></div>
         </div>
@@ -406,7 +434,7 @@ footer{padding:28px 0;text-align:center;font-size:13px;color:var(--dim)}
   </div>
 </section>
 
-<footer>© 2026 Rungtawan Kaewinta. Game art and screenshots © Bugblio Studio / Electronics Extreme.</footer>
+<footer>© 2026 Rungtawan Kaewinta. Game art and screenshots © Bugblio Studio / Electronics Extreme / Gravity.</footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
   <button class="x" aria-label="Close">✕</button>
